@@ -1,0 +1,6 @@
+{
+  "name": "BITEMATE",
+  "description": "BITEMATE customer food ordering Android app for fresh meals in Hyderabad with saved carts, delivery and pickup checkout, order tracking, and AI Food Assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

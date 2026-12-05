@@ -1,0 +1,385 @@
+{
+  "entities": {
+    "PublicConfig": {
+      "title": "PublicConfig",
+      "description": "Owner-published public BITEMATE business profile, opening hours, delivery rates, loyalty, subscription plans, and content.",
+      "type": "object",
+      "properties": {
+        "docType": { "type": "string", "description": "Config document type key" },
+        "brandName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "representativeName": { "type": "string" },
+        "publicPhone": { "type": "string" },
+        "publicWhatsapp": { "type": "string" },
+        "publicEmail": { "type": "string" },
+        "outletAddress": { "type": "string" },
+        "mapUrl": { "type": "string" },
+        "aboutStory": { "type": "string" },
+        "mission": { "type": "string" },
+        "howOrderingWorks": { "type": "string" },
+        "serviceAreaSummary": { "type": "string" },
+        "pickupInfo": { "type": "string" },
+        "websiteUrl": { "type": "string" },
+        "socialLinks": { "type": "string" },
+        "orderingOpen": { "type": "boolean" },
+        "closureNotice": { "type": "string" },
+        "nextOpeningText": { "type": "string" },
+        "weeklyHoursJson": { "type": "string" },
+        "holidaysNotice": { "type": "string" },
+        "baseLat": { "type": "number" },
+        "baseLng": { "type": "number" },
+        "maxDeliveryKm": { "type": "number" },
+        "baseFeeUnder1Km": { "type": "integer" },
+        "extraKmStepFee": { "type": "integer" },
+        "coverageAreas": { "type": "array" },
+        "riderApplicationEnabled": { "type": "boolean" },
+        "deviceBindingEnforced": { "type": "boolean" },
+        "freeCartLimit": { "type": "integer" },
+        "freeAddressLimit": { "type": "integer" },
+        "pointsPer100Pkr": { "type": "integer" },
+        "pointValuePkr": { "type": "number" },
+        "termsText": { "type": "string" },
+        "privacyText": { "type": "string" },
+        "faqText": { "type": "string" },
+        "plansSummary": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Clients write FieldValue.serverTimestamp()" }
+      },
+      "required": ["docType", "updatedAt"]
+    },
+    "FoodCategory": {
+      "title": "FoodCategory",
+      "description": "Owner-managed food category.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string" },
+        "nameUr": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "visible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameEn", "nameUr", "sortOrder", "visible", "createdAt", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "BITEMATE menu dish with tax-inclusive PKR price and availability.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string" },
+        "nameUr": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "descriptionUr": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "pricePkr": { "type": "integer" },
+        "originalPricePkr": { "type": "integer" },
+        "foodType": { "type": "string", "enum": ["VEG", "NON_VEG", "BEVERAGE", "DESSERT"] },
+        "ingredients": { "type": "string" },
+        "allergens": { "type": "string" },
+        "keywords": { "type": "array" },
+        "customOptions": { "type": "array" },
+        "imageKey": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "available": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "popular": { "type": "boolean" },
+        "promoBadge": { "type": "string" },
+        "popularityScore": { "type": "integer" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameEn", "categoryId", "pricePkr", "foodType", "available", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile and preference metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "phoneVerified": { "type": "boolean" },
+        "avatarKey": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "boundDeviceId": { "type": "string" },
+        "subscriptionTier": { "type": "string", "enum": ["BASIC", "PREMIUM", "VIP"] },
+        "loyaltyPoints": { "type": "integer" },
+        "membershipTier": { "type": "string", "enum": ["BRONZE", "SILVER", "GOLD", "PLATINUM"] },
+        "referralCode": { "type": "string" },
+        "referredByCode": { "type": "string" },
+        "notifyOrders": { "type": "boolean" },
+        "notifyOffers": { "type": "boolean" },
+        "notifyRewards": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "subscriptionTier", "loyaltyPoints", "membershipTier", "createdAt", "updatedAt"]
+    },
+    "CustomerAddress": {
+      "title": "CustomerAddress",
+      "description": "Saved Hyderabad customer delivery address.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "enum": ["HOME", "WORK", "FAMILY", "OTHER"] },
+        "recipientName": { "type": "string" },
+        "recipientPhone": { "type": "string" },
+        "area": { "type": "string" },
+        "houseNumber": { "type": "string" },
+        "street": { "type": "string" },
+        "landmark": { "type": "string" },
+        "instructions": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "defaultAddress": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "area", "houseNumber", "distanceKm", "createdAt", "updatedAt"]
+    },
+    "SavedCart": {
+      "title": "SavedCart",
+      "description": "Private customer named saved cart.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "items": { "type": "array" },
+        "specialInstructions": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "items", "createdAt", "updatedAt"]
+    },
+    "FavouriteItem": {
+      "title": "FavouriteItem",
+      "description": "Customer favourite dish reference.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "itemName", "createdAt"]
+    },
+    "CustomerNotification": {
+      "title": "CustomerNotification",
+      "description": "In-app customer notification entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["ORDER_SUBMITTED", "ORDER_STATUS", "OFFER", "REWARD", "SUBSCRIPTION", "ANNOUNCEMENT"] },
+        "orderId": { "type": "string" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "readFlag", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "BITEMATE customer order with 70%/100% advance payment tracking, WhatsApp dispatch tracking, and future rider-ready nullable fields.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string" },
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "fulfilmentType": { "type": "string", "enum": ["DELIVERY", "SELF_PICKUP"] },
+        "deliveryAddressText": { "type": "string" },
+        "deliveryArea": { "type": "string" },
+        "distanceKm": { "type": "number" },
+        "items": { "type": "array" },
+        "subtotalPkr": { "type": "integer" },
+        "discountPkr": { "type": "integer" },
+        "couponCode": { "type": "string" },
+        "deliveryFeePkr": { "type": "integer" },
+        "totalPkr": { "type": "integer" },
+        "advancePercent": { "type": "integer" },
+        "advanceAmountPkr": { "type": "integer" },
+        "remainingAmountPkr": { "type": "integer" },
+        "remainingPaymentMethod": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "paymentReference": { "type": "string" },
+        "paymentProofUri": { "type": "string" },
+        "paymentVerified": { "type": "boolean" },
+        "status": { "type": "string" },
+        "customerInstructions": { "type": "string" },
+        "cancellationReason": { "type": "string" },
+        "rejectionReason": { "type": "string" },
+        "refundAmountPkr": { "type": "integer" },
+        "refundStatus": { "type": "string" },
+        "refundReason": { "type": "string" },
+        "customerAcknowledged": { "type": "boolean" },
+        "idempotencyKey": { "type": "string" },
+        "whatsappDispatchStatus": { "type": "string" },
+        "whatsappAttempts": { "type": "integer" },
+        "whatsappLastError": { "type": "string" },
+        "confirmedAt": { "type": "string", "format": "date-time" },
+        "riderAssignmentId": { "type": "string" },
+        "riderStatus": { "type": "string" },
+        "pickupTimestamp": { "type": "string", "format": "date-time" },
+        "locationReference": { "type": "string" },
+        "deliveryProofReference": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "customerName", "customerPhone", "fulfilmentType", "items", "subtotalPkr", "deliveryFeePkr", "totalPkr", "advancePercent", "advanceAmountPkr", "remainingAmountPkr", "paymentMethod", "paymentVerified", "status", "idempotencyKey", "whatsappDispatchStatus", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Owner-managed promotional coupon.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "discountType": { "type": "string", "enum": ["PERCENTAGE", "FIXED"] },
+        "discountValue": { "type": "integer" },
+        "minOrderPkr": { "type": "integer" },
+        "maxDiscountPkr": { "type": "integer" },
+        "usageLimit": { "type": "integer" },
+        "usedCount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "applicableCategoryId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "discountValue", "minOrderPkr", "active", "createdAt", "updatedAt"]
+    },
+    "ItemReview": {
+      "title": "ItemReview",
+      "description": "Verified customer review for a delivered/collected dish.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "itemId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "hiddenByOwner": { "type": "boolean" },
+        "ownerReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "itemId", "orderId", "rating", "hiddenByOwner", "createdAt", "updatedAt"]
+    },
+    "ReferralRecord": {
+      "title": "ReferralRecord",
+      "description": "Customer referral tracking with self-referral guard.",
+      "type": "object",
+      "properties": {
+        "referrerUserId": { "type": "string" },
+        "refereeUserId": { "type": "string" },
+        "referralCode": { "type": "string" },
+        "rewardStatus": { "type": "string", "enum": ["PENDING", "CREDITED", "REJECTED"] },
+        "rewardPoints": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerUserId", "refereeUserId", "referralCode", "rewardStatus", "rewardPoints", "createdAt", "updatedAt"]
+    },
+    "RiderInterest": {
+      "title": "RiderInterest",
+      "description": "Informational Become a Rider interest form (no rider app functionality).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "applicantName": { "type": "string" },
+        "phone": { "type": "string" },
+        "area": { "type": "string" },
+        "vehicleType": { "type": "string" },
+        "note": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "applicantName", "phone", "area", "vehicleType", "status", "createdAt", "updatedAt"]
+    },
+    "OwnerPrivateSettings": {
+      "title": "OwnerPrivateSettings",
+      "description": "Strictly owner-only private WhatsApp integration, payment account details, recovery code hash, and staff/outlet architecture config.",
+      "type": "object",
+      "properties": {
+        "ownerWhatsappNumber": { "type": "string" },
+        "whatsappWebhookUrl": { "type": "string" },
+        "whatsappConfigured": { "type": "boolean" },
+        "jazzcashAccountTitle": { "type": "string" },
+        "jazzcashAccountNumber": { "type": "string" },
+        "easypaisaAccountTitle": { "type": "string" },
+        "easypaisaAccountNumber": { "type": "string" },
+        "bankIban": { "type": "string" },
+        "bankName": { "type": "string" },
+        "securityPinHash": { "type": "string" },
+        "recoveryCodeHash": { "type": "string" },
+        "futureOutletsJson": { "type": "string" },
+        "futureStaffRolesJson": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["whatsappConfigured", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/public_config/{docId}": {
+      "schema": { "$ref": "#/entities/PublicConfig" },
+      "description": "Owner-published public business profile, hours, delivery bands, loyalty config, and policy pages."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/FoodCategory" },
+      "description": "Owner-managed food categories."
+    },
+    "/menu_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "BITEMATE menu dishes and current tax-inclusive prices."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Owner-created promo coupons."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile, device binding, preferences, loyalty, and tier."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/CustomerAddress" },
+      "description": "Customer saved delivery addresses."
+    },
+    "/users/{userId}/carts/{cartId}": {
+      "schema": { "$ref": "#/entities/SavedCart" },
+      "description": "Private named saved carts for a customer."
+    },
+    "/users/{userId}/favourites/{itemId}": {
+      "schema": { "$ref": "#/entities/FavouriteItem" },
+      "description": "Customer unlimited favourites."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/CustomerNotification" },
+      "description": "In-app notifications for customer."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders, advance payment verification, WhatsApp dispatch tracking, and future rider fields."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ItemReview" },
+      "description": "Verified customer dish reviews and owner moderation/responses."
+    },
+    "/referrals/{referralId}": {
+      "schema": { "$ref": "#/entities/ReferralRecord" },
+      "description": "Referral attribution and rewards."
+    },
+    "/rider_applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/RiderInterest" },
+      "description": "Informational Become a Rider interest entries."
+    },
+    "/owner_private/{docId}": {
+      "schema": { "$ref": "#/entities/OwnerPrivateSettings" },
+      "description": "Strictly private owner configuration, payment instructions, WhatsApp API webhook, and recovery metadata."
+    }
+  }
+}

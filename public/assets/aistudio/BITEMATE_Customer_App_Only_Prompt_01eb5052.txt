@@ -1,0 +1,330 @@
+BITEMATE — CUSTOMER APP ONLY Complete AI App Builder Instruction
+
+PROJECT SCOPE Build ONLY the BITEMATE customer-facing Android app in
+this phase. Do not build the BITEMATE Rider app, rider login, rider
+dashboard, rider screens, or rider dispatch workflows now. The future
+rider app will be named exactly “BITEMATE Rider”. Design the backend and
+database so a rider app can be connected later without rebuilding the
+customer app.
+
+BUSINESS MODEL BITEMATE is one owner-operated food business, not a
+third-party restaurant marketplace. The initial base is Latifabad Unit
+No. 8, Hyderabad, Sindh, Pakistan. Initial service is Hyderabad, within
+owner-configured practical delivery coverage. The business prepares and
+sells its own food. There are no third-party restaurant/vendor accounts
+and no ingredient supplier or ingredient-inventory module.
+
+APP IDENTITY AND DESIGN - Customer app name: BITEMATE. - Tagline:
+“Freshly Made. Happily Delivered.” - Build Android-first, with
+architecture that can later support iOS/web. - Premium, modern,
+welcoming food-ordering design. Keep screens clean, readable, fast, and
+uncluttered. - Support English and Urdu, including correct right-to-left
+Urdu layout. - Light, Dark, and system Auto themes. - Use a distinctive,
+tasteful food-brand palette; keep contrast and accessibility strong. -
+Use real food photography where possible. AI-generated food images may
+be used as illustrative images, but must not be represented as an exact
+photograph of the delivered dish.
+
+MOST IMPORTANT CUSTOMER / OWNER / WHATSAPP FLOW 1. The BITEMATE customer
+app itself contains the complete menu and the current price of every
+food item. Customers browse food, see item details and prices, add items
+to a cart, and check out inside BITEMATE. 2. The customer places the
+order through the app. The customer must NOT have to manually rewrite or
+send their order as a WhatsApp message. 3. Immediately after a customer
+successfully submits an order, BITEMATE sends the complete order details
+to the OWNER’S WhatsApp number. The owner receives the order on WhatsApp
+so the owner can personally review and confirm or reject it. 4. Every
+new order must trigger this owner WhatsApp notification. Include a
+unique order ID, date/time, customer name, verified phone number,
+selected items, quantities, item prices, subtotal, taxes (included in
+displayed prices where applicable), delivery fee, total, advance payment
+amount/status, remaining balance, delivery or pickup choice, complete
+delivery address, customer instructions, and payment proof/reference
+when provided. 5. The owner’s WhatsApp contact is a configurable
+business setting. Never invent or hardcode a phone number. The owner can
+update it in private management settings. 6. Use a supported WhatsApp
+Business integration/API or another explicitly configured, reliable
+integration. Do not claim that the app can silently read ordinary
+WhatsApp messages or that a personal WhatsApp account automatically
+sends/receives programmatic messages without the required integration
+and setup. If the WhatsApp integration is not configured, show a clear
+setup warning to the owner and provide a private owner-side fallback for
+viewing new orders; never silently lose an order. 7. Customer order
+placement must be saved securely in the app backend/database even if the
+WhatsApp notification fails. Retry safely and show the owner the
+notification delivery status. Prevent duplicate orders or duplicate
+WhatsApp alerts on retries. 8. The customer sees order status inside the
+app. Do not falsely claim that an order is confirmed merely because it
+was submitted or a WhatsApp message was sent. Owner confirmation is a
+separate action.
+
+OWNER / BUSINESS DETAILS VISIBLE IN THE CUSTOMER APP The app must
+include a clear “About BITEMATE”, “Contact Us”, and “Business Details”
+area. Display the owner/business information that the owner chooses to
+publish, such as: - Business/brand name and logo: BITEMATE. - Owner or
+business representative display name. - Official business phone number
+and WhatsApp contact button. - Business email address, if configured. -
+Outlet/business address and map/location link. - Opening and closing
+hours, including holiday or temporary-closure notices. - About/story,
+mission, food/service description, and how ordering works. - Delivery
+service area and self-pickup information. - Official website and social
+media links, if configured. Only display business contact details
+deliberately marked public by the owner. Do not expose private owner
+credentials, personal/private address, passwords, recovery codes,
+payment secrets, API keys, internal analytics, or private administration
+details to customers. All public owner/business details must be editable
+by the owner in private management settings.
+
+CUSTOMER ACCOUNT AND ACCESS - Allow customers to browse the menu before
+login. - Require registration/login before placing an order or using
+account-specific features. No guest checkout. - Registration: full name,
+phone number verified by OTP, email verified by OTP, and secure password
+where applicable. - Provide supported sign-in methods such as phone OTP,
+email/password, Google, Apple, or Microsoft only when actually
+configured and functional. Do not show non-working login buttons. -
+Password reset using verified phone OTP or email OTP. - Secure account
+session; configurable session duration with a sensible secure default. -
+Bind an account to its registered phone/device as specified by the
+product owner. Do not permit simultaneous use on another phone if device
+binding is enforced. - Customer data export/import may transfer eligible
+profile, address, favourites, and order-history data in validated JSON.
+Never export passwords, authentication tokens, payment secrets, or
+active identity credentials. Data import must not bypass account
+verification or device binding. - Customers can sign out. Do not add
+customer blocking/suspension, owner-side customer deletion, or customer
+self-service account deletion unless separately approved. - Profile
+photo: upload a photo or choose a built-in avatar. - Require password
+re-entry before changing sensitive profile details. A phone-number
+change requires OTP verification of the new number. - Customers can save
+and manage delivery addresses.
+
+HOME, MENU, SEARCH, AND FOOD DETAILS Create a polished home screen
+with: - Search bar, promotional banners, food categories,
+popular/bestselling dishes, featured items, recommendations, offers,
+favourites, recently viewed items, and easy cart access. - Top-right
+hamburger menu. - Flexible owner-managed categories, with examples such
+as Fast Food, Burgers, Sandwiches, Pizza, Pakistani Food, Chinese, BBQ,
+Biryani/Rice, Bakery/Desserts, Ice Cream, Drinks, Snacks, and Homemade
+Specials. - Owner can create, edit, reorder, hide, and delete
+categories. - Each food item supports photo, name, description, current
+price, category, search keywords, ingredients/allergen information where
+known, popularity, rating/reviews, relevant veg/non-veg designation,
+availability, promotions, and optional customizations where
+appropriate. - Customer can enter free-text special instructions. -
+Owner manually marks items available/sold out and restores availability.
+No ingredient stock/inventory system. - Display prices clearly and
+consistently. Prices include applicable taxes. Owner can update
+individual or bulk prices. Saved carts must always refresh to the latest
+price at checkout; never guarantee an old price. - Advanced
+search/filtering by name, category, ingredients, price, popularity,
+ratings, and food type where relevant.
+
+HAMBURGER MENU Include: - About BITEMATE - Business Details - Opening
+Hours - Contact Us - Help / FAQ - AI Food Assistant - My Orders -
+Favourites - Delivery Areas - Terms and Conditions - Privacy Policy -
+Settings - Become a Rider (an informational interest/application entry
+only if owner enables it; do not build rider app functionality)
+
+OPENING HOURS AND CLOSURES - These are BITEMATE company/outlet hours,
+not separate restaurant hours. - Owner configures weekly opening/closing
+schedule, holidays, special hours, temporary closure, emergency
+shutdown, and manual reopen. - App automatically reflects open/closed
+status. - When closed, customers may browse and manage carts but cannot
+submit/pay for a new order. Show closed status and next opening time if
+configured. - Private owner management remains available while the
+customer ordering service is closed.
+
+CARTS, SUBSCRIPTIONS, AND ADDRESSES - Support multiple named saved
+carts. Free customers may have up to 5 carts. Paid subscription tiers
+can have higher owner-configurable limits. - Cart actions: create,
+rename, duplicate, delete, add/remove items, change quantities, and
+checkout. - Each saved cart is checked out as a separate order. Never
+merge multiple saved carts into one checkout automatically. - Saved
+carts are private and cannot be shared with friends/family/WhatsApp. - A
+cart does not reserve stock or start preparation. - Free customers may
+save up to 3 addresses; paid plans can allow more, configured by
+owner. - Address labels: Home, Work, Family, Other. - Address entry:
+GPS/map pin or manual entry, house/building number, street, area,
+landmark, and delivery instructions. - Customer may choose an address
+belonging to another person if they have permission. - Subscription
+plans: Basic, Premium, VIP. Owner configures pricing, benefits,
+duration, cart/address limits, and renewal rules. Do not hardcode
+arbitrary prices or benefits.
+
+DELIVERY AND SELF-PICKUP - Offer delivery within owner-configured
+Hyderabad coverage and self-pickup. - Base location: Latifabad Unit
+No. 8, Hyderabad, Sindh, Pakistan. - Initial delivery fee bands: * Up to
+and including 1 km: Rs. 80 * More than 1 km up to 2 km: Rs. 110 * More
+than 2 km up to 3 km: Rs. 140 * More than 3 km up to 4 km: Rs. 170 *
+More than 4 km up to 5 km: Rs. 200 * More than 5 km up to 6 km: Rs.
+230 * More than 6 km up to 7 km: Rs. 260 * Each additional kilometre or
+part thereof: add Rs. 30. - Example: 1.1 km costs Rs. 110. - Owner can
+edit the base point, coverage, fee bands, and calculation formula. -
+Show the delivery fee separately at checkout. - Delivery fee is paid
+directly by the customer to the rider in cash; the rider keeps 100% of
+the delivery fee and BITEMATE takes no commission. Clearly explain this
+to the customer. This is a future rider-operation arrangement; do not
+build the Rider app now. - Do not promise delivery outside the
+configured service coverage.
+
+ORDER TIMING, PAYMENT, AND CONFIRMATION - Immediate orders only; no
+scheduled orders. - Allow multiple concurrent active orders; do not
+invent an arbitrary fixed kitchen capacity. - Customer can add a
+free-text message/instructions to the order. Include it in the owner
+WhatsApp notification. - Every order requires at least 70% advance
+payment before owner confirmation. Customer may choose to pay 70% or
+100% in advance. - Remaining 30% can be paid: * Delivery: cash directly
+to rider or online. * Self-pickup: cash at outlet or online. - No full
+cash-on-delivery option. - Payment methods may include JazzCash,
+Easypaisa, debit/credit card, and bank transfer, only where a real
+supported provider/gateway is configured. - Allow customer-uploaded
+payment receipt/screenshot for owner review where manual payment
+verification is supported. - A screenshot or client-side claim is NOT
+proof of successful payment by itself. Unverified/failed payment does
+not count toward the 70% requirement. Verify through gateway/provider
+records or owner review of the actual transfer. - Keep a secure payment
+ledger and audit trail. - Owner reviews the order and confirms or
+rejects it. Confirmation should be performed through a secure owner-only
+action or a properly authenticated WhatsApp Business webhook/interactive
+action. Do not treat an arbitrary unauthenticated WhatsApp text as a
+secure command. - If secure WhatsApp reply automation is unavailable,
+send the order to WhatsApp and provide a private owner-management action
+to confirm/reject. Be transparent about what needs WhatsApp Business API
+configuration. - After owner confirmation, customer has a 5-minute
+in-app cancellation window. After 5 minutes, customer cannot cancel
+through the app; owner may still manage/cancel the order. Food
+preparation begins after the 5-minute window. - Refunds are
+owner-managed. Do not invent a fixed refund policy; allow owner to
+configure and record decisions, amounts, reasons, and status. - Customer
+does not receive automatic WhatsApp/SMS order notifications. Use in-app
+notifications for customer updates. WhatsApp is used for sending order
+details to the owner and customer-initiated support.
+
+ORDER TRACKING, RECEIPTS, AND HISTORY - Customer order statuses may
+include: Payment Submitted, Payment Verified, Awaiting Owner
+Confirmation, Confirmed, Preparing, Ready, Rider Assignment Pending,
+Rider Assigned, Rider Accepted, Rider Picked Up, Out for Delivery,
+Arrived, Delivered, Self-Pickup Ready, Collected, Cancelled, Rejected,
+and Failed. - Do not display an estimated preparation time. Food
+preparation may take varying amounts of time; show honest status updates
+only. - Delivery ETA and live map tracking may be shown only after a
+real rider integration is available and a rider has picked up the order.
+Calculate from actual route/distance/location data. Never fabricate
+rider location or ETA. - In this first phase, before the Rider app
+exists, show truthful order statuses only. Keep backend fields ready for
+future rider assignment, pickup time, location reference, delivery
+proof, and rider status, but do not build rider app UI or rider
+workflows now. - Completion: future rider may mark delivered; owner
+marks self-pickup as collected. Customer may separately confirm receipt.
+Keep operational completion distinct from customer acknowledgement. -
+Provide downloadable PDF receipt and a screenshot-friendly visual
+receipt in the app. - Receipt includes order ID, date/time, items,
+quantities, item prices, included taxes, subtotal, delivery fee, total,
+advance paid, remaining balance, payment status, and fulfilment
+method. - Self-pickup verification uses Order ID and receipt; no QR code
+required. - Keep all-time order history with payment records and
+reorder. - Reorder allows customer to review/edit items and quantities
+and always uses current prices.
+
+SUPPORT AND AI FOOD ASSISTANT - WhatsApp support button opens the
+official BITEMATE support WhatsApp conversation. - Phone-call support
+button uses the official business phone number. - No support-ticket
+system. - AI Food Assistant can recommend menu items by budget/taste,
+answer FAQs, answer menu/ingredient questions using actual configured
+menu data, explain order status, prepare a draft cart, and calculate
+totals/delivery/payment breakdown. - AI assistant must not place,
+confirm, or pay for an order automatically. Customer reviews and
+submits. - Recommendations may use previous orders, favourites, and
+popular items. - AI must not invent menu items, ingredients, prices,
+discounts, availability, delivery coverage, or business details.
+
+FAVOURITES, REVIEWS, LOYALTY, COUPONS, REFERRALS - Unlimited
+favourites. - Reviews: 1–5 stars, written review, optional photo; only
+customers with completed orders can review the relevant item. - Owner
+can moderate/hide inappropriate or fake reviews and respond. - Loyalty
+points on eligible completed orders; owner configures earning,
+redemption, expiry, and limits. - Membership levels: Bronze, Silver,
+Gold, Platinum; owner configures progression, benefits, and expiry. Do
+not hardcode thresholds. - Owner-created coupons/offers: percentage or
+fixed amount, dates, eligible items/categories, minimum order, usage
+limits, and codes. - No automated AI-created promotions. - Referral
+codes/links with owner-configured reward, limits, expiry, conditions,
+anti-fraud checks, and self-referral prevention. - Notifications for
+order status, offers, rewards, subscriptions, referrals, and
+announcements. Customers control optional notification preferences.
+Critical order/payment records remain in order history even if
+notifications are disabled.
+
+PRIVATE OWNER MANAGEMENT — NOT A CUSTOMER-FACING OWNER APP - Do not
+build a separate public Owner app, public owner login option, or
+separate admin website. - Implement private owner-only management using
+the AI builder’s secure backend/admin facilities. Only authorized owner
+access may reach it. - Owner has Super Admin control over menu,
+categories, food prices, availability, hours, business/public owner
+details, WhatsApp number/integration, contact information, orders,
+payment verification, refunds, delivery rates/coverage, subscriptions,
+loyalty, coupons, referrals, reviews, customer-facing content, support
+settings, analytics, exports, and future staff/outlet configuration. -
+Keep daily management simple, with advanced analytics in a separate
+area. - Require password re-entry or strong re-authentication for
+sensitive actions such as deleting data, changing payment settings,
+changing owner credentials, or security-critical changes. - Never
+hardcode owner password, recovery code, API key, WhatsApp token, payment
+secret, or private phone number. - Owner recovery code must be securely
+generated/stored and never exposed to customers. - Architect future
+staff permissions and additional company-owned outlets, but do not build
+staff apps now. - Owner should receive new-order alerts on WhatsApp and
+have a secure private fallback dashboard for orders and payment proof.
+
+BACKEND AND SECURITY - Build a reliable shared backend/database for
+customer accounts, profiles, addresses, menu, categories, prices,
+opening hours, carts, subscriptions, orders, payments, receipts,
+reviews, loyalty, referrals, coupons, notification preferences, delivery
+configuration, public business details, and private owner settings. -
+Use server-side authorization and validation for every sensitive
+operation. - Use TLS in transit, secure password hashing, secure
+sessions, rate limiting, abuse protection, and least-privilege access. -
+Keep API keys, gateway credentials, WhatsApp tokens, and owner secrets
+server-side in secure secret storage. - Validate prices, totals,
+discounts, payment status, delivery fee, and order state on the server.
+Never trust client-submitted totals. - Store each order in the database
+before attempting WhatsApp notification. - Add reliable notification
+retry, idempotency, delivery logs, and owner-visible failure warnings. -
+Future rider-ready data fields may include nullable rider assignment ID,
+rider status, pickup timestamp, location reference, and delivery proof
+reference. Do not implement rider login, rider dispatch, or rider
+screens in this phase. - Do not fake any payment integration, WhatsApp
+send, order confirmation, live tracking, map, ETA, or notification. -
+Prefer cost-conscious/free-tier services where practical, but do not
+compromise security or reliability. Clearly list services that require
+paid plans, API keys, business verification, or setup.
+
+TESTING AND HANDOVER Test at minimum: - Browse menu and view every
+current price. - Registration, OTP, login, password reset, profile, and
+address validation. - Search, categories, sold-out items, cart changes,
+and latest-price refresh. - Open/closed hours, holidays, and temporary
+closure. - Delivery fee boundaries and self-pickup. - 70% and 100%
+advance payment paths, failed/unverified payment, payment proof review,
+remaining balance. - Order saved correctly and complete order details
+delivered to owner WhatsApp. - WhatsApp integration failure, retry,
+duplicate prevention, and private owner fallback. - Owner
+confirmation/rejection and 5-minute cancellation window. - Receipts,
+history, reorder, reviews, favourites, coupons, subscriptions, loyalty,
+and referrals. - English/Urdu layouts, RTL, Light/Dark/Auto themes, and
+Android screen sizes. - Security checks for customer/owner separation
+and private owner information. Provide deployment instructions,
+environment/secret setup, WhatsApp Business integration setup,
+payment-provider setup, known limitations, and a clear list of any
+unfinished integrations.
+
+PHASE 1 DELIVERABLE Deliver a working BITEMATE Customer Android app, its
+secure backend/database, private owner-management capability through
+builder/backend facilities, configured integrations where credentials
+and provider support are available, test results, and deployment
+instructions.
+
+STRICT EXCLUSION Do NOT build BITEMATE Rider in this phase. Do NOT
+create rider app screens, rider login, rider dashboard, rider dispatch
+workflow, or rider app package. Only prepare the backend data structure
+for future integration. The next separate phase will build “BITEMATE
+Rider” and connect it to the existing BITEMATE backend.
